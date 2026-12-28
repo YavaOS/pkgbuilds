@@ -6,8 +6,14 @@ These are just package builds for [yavalinux-archrepo](https://github.com/yavali
 
 Install `google-chrome`, `nvm`, `sublime-text-4`, `visual-studio-code-bin`, and `calamares-git` with `yay` during the downstream build.
 
-to build the packages:
+From this checkout, build with Docker Compose on an x86_64 host.
 
-1. Clone this repository `git clone git@github.com:YavaLinux/pkgbuilds.git`
-2. Change wokring directory `cd pkgbuilds`
-3. Build packages `sh build.sh [ABSOLUTE_PATH_TO_OUTPUT_DIR]`
+```sh
+mkdir -p "$HOME/w/yavaos/pacman_cache" "$HOME/w/yavaos/repo/x86_64"
+docker compose run --build --rm build_packages
+```
+
+The container uses the December 1, 2026 Arch Linux Archive snapshot and reuses
+downloads in `~/w/yavaos/pacman_cache`. After all packages build, it replaces
+the previous package archives and regenerates
+`yavalinux.db` and `yavalinux.files` in `~/w/yavaos/repo/x86_64`.

@@ -9,7 +9,7 @@ url="https://github.com/yavalinux/ainyava-gnome-extensions"
 license=('GPL3')
 groups=()
 depends=()
-makedepends=('git')
+makedepends=('curl' 'git' 'unzip')
 checkdepends=()
 optdepends=(
   'gnome: gnome desktop environment'

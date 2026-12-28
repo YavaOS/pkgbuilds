@@ -3,8 +3,7 @@ services:
   build_packages:
     network_mode: host
     build: .
-    deploy:
-      mode: global-job
     volumes:
-      - ./:/yavalinux
-    entrypoint: /yavalinux/build.sh
+      - .:/pkgbuilds:ro
+      - ${HOME}/w/yavaos/pacman_cache:/var/cache/pacman/pkg
+      - ${HOME}/w/yavaos/repo/x86_64:/repo

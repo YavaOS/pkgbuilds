@@ -1,10 +1,8 @@
-FROM archlinux
+FROM archlinux:latest
 
 COPY mirrorlist /etc/pacman.d/mirrorlist
-RUN echo "%wheel ALL=(ALL:ALL) NOPASSWD: ALL" >> /etc/sudoers
+RUN useradd --create-home --shell /bin/bash builder
 
-RUN pacman -Sy sudo base-devel git --noconfirm
-
-RUN useradd -ms /bin/bash ainyava
-RUN usermod -aG wheel ainyava
-USER ainyava
+COPY --chmod=755 build.sh /usr/local/bin/build-packages
+WORKDIR /pkgbuilds
+ENTRYPOINT ["/usr/local/bin/build-packages"]
