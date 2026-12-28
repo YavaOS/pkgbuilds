@@ -4,6 +4,8 @@ This repository contains PKGBUILD files customized for [YavaLinux](https://githu
 ### How to use
 These are just package builds for [yavalinux-archrepo](https://github.com/yavalinux/archrepo)
 
+Install `google-chrome`, `nvm`, `sublime-text-4`, `visual-studio-code-bin`, and `calamares-git` with `yay` during the downstream build.
+
 to build the packages:
 
 1. Clone this repository `git clone git@github.com:YavaLinux/pkgbuilds.git`
