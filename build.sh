@@ -41,20 +41,20 @@ if (( ${#packages[@]} == 0 )); then
   echo "No package archives were built" >&2
   exit 1
 fi
-runuser -u builder -- repo-add yavalinux.db.tar.gz "${packages[@]}"
+runuser -u builder -- repo-add yavaos.db.tar.gz "${packages[@]}"
 
 repo=/repo
 repo_uid=$(stat -c '%u' "$repo")
 repo_gid=$(stat -c '%g' "$repo")
 publish_dir=$(mktemp -d "$repo/.build.XXXXXXXX")
 install -o "$repo_uid" -g "$repo_gid" -m 0644 -- "${packages[@]}" "$publish_dir"
-for index in yavalinux.db yavalinux.files; do
+for index in yavaos.db yavaos.files; do
   install -o "$repo_uid" -g "$repo_gid" -m 0644 -- "$index.tar.gz" "$publish_dir/$index"
 done
 
 exec 9< "$repo"
 flock 9
-for artifact in "${packages[@]}" yavalinux.files yavalinux.db; do
+for artifact in "${packages[@]}" yavaos.files yavaos.db; do
   mv -fT -- "$publish_dir/$artifact" "$repo/$artifact"
 done
 for old_package in "$repo"/*.pkg.tar.*; do

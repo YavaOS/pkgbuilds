@@ -1,4 +1,4 @@
-name: yavalinux
+name: yavaos
 services:
   build_packages:
     network_mode: host
