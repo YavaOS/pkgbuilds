@@ -1,11 +1,11 @@
 # Maintainer: Hamed Mahmoudkhani <ainyava@gmail.com>
-pkgname=ainyava-gnome-git
+pkgname=yavaos-gnome-git
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 epoch=
-pkgdesc="Ainyava theme for Gnome"
+pkgdesc="Ainyava theme and configurations for Gnome"
 arch=('any')
-url="https://github.com/yavalinux/ainyava-gnome"
+url="https://github.com/yavalinux/gnome"
 license=('GPL3')
 groups=()
 depends=()
@@ -14,9 +14,9 @@ checkdepends=()
 optdepends=(
 	'gnome: gnome desktop environment'
 )
-provides=("$pkgname=$pkgver")
-conflicts=("$pkgname")
-replaces=()
+provides=("$pkgname=$pkgver" "ainyava-gnome-configs-git=$pkgver")
+conflicts=("ainyava-gnome-git" "$pkgname" "ainyava-gnome-configs-git")
+replaces=("ainyava-gnome-git" "ainyava-gnome-configs-git")
 backup=()
 options=()
 install=

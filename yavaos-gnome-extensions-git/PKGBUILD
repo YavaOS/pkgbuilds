@@ -1,11 +1,11 @@
 # Maintainer: Hamed Mahmoudkhani <ainyava@gmail.com>
-pkgname=ainyava-gnome-extensions-git
+pkgname=yavaos-gnome-extensions-git
 pkgver=1.1.0
 pkgrel=1
 epoch=
 pkgdesc="Ainyava extensions for Gnome"
 arch=('any')
-url="https://github.com/yavalinux/ainyava-gnome-extensions"
+url="https://github.com/yavalinux/gnome-extensions"
 license=('GPL3')
 groups=()
 depends=()
@@ -15,8 +15,8 @@ optdepends=(
   'gnome: gnome desktop environment'
 )
 provides=("$pkgname=$pkgver")
-conflicts=("$pkgname")
-replaces=()
+conflicts=("ainyava-gnome-extensions-git" "$pkgname")
+replaces=("ainyava-gnome-extensions-git")
 backup=()
 options=()
 install=

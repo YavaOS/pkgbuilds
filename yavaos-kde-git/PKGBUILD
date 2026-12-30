@@ -1,11 +1,11 @@
 # Maintainer: Hamed Mahmoudkhani <ainyava@gmail.com>
-pkgname=ainyava-kde-git
+pkgname=yavaos-kde-git
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 epoch=
-pkgdesc="Ainyava theme for KDE Plasma 5"
+pkgdesc="Catppuccin Mocha theme and configurations for KDE Plasma"
 arch=('any')
-url="https://github.com/yavalinux/ainyava-kde"
+url="https://github.com/yavalinux/kde"
 license=('GPL3')
 groups=()
 depends=()
@@ -13,12 +13,11 @@ makedepends=('git')
 checkdepends=()
 optdepends=(
   'konsole: for konsole theme'
-  'kvantum: for kvantum theme (recommended)'
   'plasma-desktop: for plasma desktop theme'
 )
-provides=("$pkgname=$pkgver")
-conflicts=("$pkgname")
-replaces=()
+provides=("$pkgname=$pkgver" "ainyava-kde-configs-git=$pkgver")
+conflicts=("ainyava-kde-git" "$pkgname" "ainyava-kde-configs-git")
+replaces=("ainyava-kde-git" "ainyava-kde-configs-git")
 backup=()
 options=()
 install=

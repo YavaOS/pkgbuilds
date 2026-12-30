@@ -1,16 +1,16 @@
 # Maintainer: Hamed Mahmoudkhani <ainyava+distro@gmail.com>
-pkgname=ainyava-calamares-git
+pkgname=yavaos-calamares-git
 _destname1="/etc/"
 _destname2="/usr/"
 pkgver=1.0.0
 pkgrel=1
 pkgdesc="YavaLinux customized calamares"
 arch=('any')
-url="https://github.com/yavalinux/ainyava-calamares"
+url="https://github.com/yavalinux/calamares"
 license=('GPL3')
 makedepends=('git')
 depends=()
-conflicts=()
+conflicts=("ainyava-calamares-git")
 provides=("${pkgname}")
 options=(!strip !emptydirs)
 source=("$pkgname::git+$url.git")

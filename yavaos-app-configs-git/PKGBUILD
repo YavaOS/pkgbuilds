@@ -1,13 +1,12 @@
 # Maintainer: Hamed Mahmoudkhani <ainyava@gmail.com>
-pkgname=yavalinux-system-git
-_destname1="/etc/"
-_destname2="/usr/"
-pkgver=1.2.0
+pkgname=yavaos-app-configs-git
+_destname1="/etc/skel/.config/"
+pkgver=1.1.0
 pkgrel=1
 epoch=
-pkgdesc="Yavalinux System Configurations"
+pkgdesc="YavaOS customized app configurations"
 arch=('any')
-url="https://github.com/yavalinux/system"
+url="https://github.com/yavalinux/app-configs"
 license=('GPL3')
 groups=()
 depends=()
@@ -15,8 +14,8 @@ makedepends=('git')
 checkdepends=()
 optdepends=()
 provides=("$pkgname=$pkgver")
-conflicts=("$pkgname")
-replaces=()
+conflicts=("ainyava-app-configs-git" "$pkgname")
+replaces=("ainyava-app-configs-git")
 backup=()
 options=()
 install=
@@ -29,7 +28,4 @@ validpgpkeys=()
 package() {
   install -dm755 ${pkgdir}${_destname1}
   cp -r ${srcdir}/${pkgname}${_destname1}* ${pkgdir}${_destname1}
-
-  install -dm755 ${pkgdir}${_destname2}
-  cp -r ${srcdir}/${pkgname}${_destname2}* ${pkgdir}${_destname2}
 }
