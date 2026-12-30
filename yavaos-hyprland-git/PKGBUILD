@@ -1,0 +1,45 @@
+# Maintainer: Hamed Mahmoudkhani <ainyava@gmail.com>
+pkgname=yavaos-hyprland-git
+pkgver=1.0.0.r32.gfb8059a
+pkgrel=2
+pkgdesc="YavaOS Hyprland configuration and Quickshell desktop"
+arch=('any')
+url="https://github.com/yavaos/hyprland"
+license=('custom')
+depends=('hyprland' 'uwsm' 'quickshell' 'xdg-desktop-portal-hyprland'
+         'xdg-desktop-portal-gtk' 'kitty' 'fcitx5' 'jq' 'libnotify')
+makedepends=('git')
+source=("$pkgname::git+${YAVAOS_HYPRLAND_SOURCE:-$url.git}")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  printf '1.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+package() {
+  cd "$pkgname"
+  local shared=/usr/share/yavaos/hyprland
+  local skel="$pkgdir/etc/skel"
+  local entry
+  install -d "$pkgdir$shared" "$skel/.config/yavaos" "$skel/.local"
+  cp -a .config .local "$pkgdir$shared/"
+  chmod -R a+rX "$pkgdir$shared"
+  # Other packages also install files in these skeleton directories.
+  local merged=(.config/alacritty .config/autostart .config/systemd .config/systemd/user)
+  for entry in "${merged[@]}"; do
+    install -d "$skel/$entry"
+  done
+  for entry in .config/* .config/yavaos/* .local/* "${merged[@]}"/*; do
+    [[ -d "$skel/$entry" ]] && continue
+    case "$entry" in
+      .config/yavaos/current|.config/yavaos/shell.json)
+        cp -a "$pkgdir$shared/$entry" "$skel/$entry"
+        ;;
+      *) ln -s "$shared/$entry" "$skel/$entry" ;;
+    esac
+  done
+  local background=.config/yavaos/current/background
+  ln -sfn theme/backgrounds/2-waves.png "$pkgdir$shared/$background"
+  ln -sfn theme/backgrounds/2-waves.png "$skel/$background"
+}

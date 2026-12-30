@@ -4,16 +4,16 @@ set -euo pipefail
 shopt -s nullglob
 
 pkgbuilds=(./*/PKGBUILD)
-if (( ${#pkgbuilds[@]} == 0 )); then
+if ((${#pkgbuilds[@]} == 0)); then
   echo "No package recipes found in $PWD" >&2
   exit 1
 fi
 
 pacman-key --init
 pacman-key --populate archlinux
-pacman -Syuu --needed --noconfirm base-devel git
+pacman -Sy --needed --noconfirm base-devel git
 install -d -m 0750 /etc/sudoers.d
-printf 'builder ALL=(root) NOPASSWD: /usr/bin/pacman\n' > /etc/sudoers.d/makepkg
+printf 'builder ALL=(root) NOPASSWD: /usr/bin/pacman\n' >/etc/sudoers.d/makepkg
 chmod 0440 /etc/sudoers.d/makepkg
 
 workdir=$(mktemp -d)
@@ -37,7 +37,7 @@ done
 
 cd "$workdir/packages"
 packages=(*.pkg.tar.zst)
-if (( ${#packages[@]} == 0 )); then
+if ((${#packages[@]} == 0)); then
   echo "No package archives were built" >&2
   exit 1
 fi
@@ -52,7 +52,7 @@ for index in yavaos.db yavaos.files; do
   install -o "$repo_uid" -g "$repo_gid" -m 0644 -- "$index.tar.gz" "$publish_dir/$index"
 done
 
-exec 9< "$repo"
+exec 9<"$repo"
 flock 9
 for artifact in "${packages[@]}" yavaos.files yavaos.db; do
   mv -fT -- "$publish_dir/$artifact" "$repo/$artifact"
