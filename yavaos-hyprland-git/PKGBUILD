@@ -40,6 +40,6 @@ package() {
     esac
   done
   local background=.config/yavaos/current/background
-  ln -sfn theme/backgrounds/2-waves.png "$pkgdir$shared/$background"
-  ln -sfn theme/backgrounds/2-waves.png "$skel/$background"
+  ln -sfn theme/backgrounds/wallpaper.png "$pkgdir$shared/$background"
+  ln -sfn theme/backgrounds/wallpaper.png "$skel/$background"
 }

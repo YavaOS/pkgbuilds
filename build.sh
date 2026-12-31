@@ -3,7 +3,19 @@
 set -euo pipefail
 shopt -s nullglob
 
+if (( $# > 1 )); then
+  echo "Usage: ${0##*/} [package-directory]" >&2
+  exit 2
+fi
+
 pkgbuilds=(./*/PKGBUILD)
+if (( $# == 1 )); then
+  if [[ ! $1 =~ ^[[:alnum:]_+@-][[:alnum:]_.+@-]*$ || ! -f ./$1/PKGBUILD ]]; then
+    echo "Unknown package: $1" >&2
+    exit 2
+  fi
+  pkgbuilds=("./$1/PKGBUILD")
+fi
 if ((${#pkgbuilds[@]} == 0)); then
   echo "No package recipes found in $PWD" >&2
   exit 1
@@ -27,10 +39,15 @@ for pkgbuild in "${pkgbuilds[@]}"; do
   package_dir="$workdir/${recipe_dir##*/}"
   cp -R -- "$recipe_dir" "$package_dir"
   chown -R builder:builder "$package_dir"
+  source_dir="/var/cache/makepkg/${recipe_dir##*/}"
+  install -d -o builder -g builder "$source_dir"
   echo "Building ${recipe_dir##*/}"
   (
     cd "$package_dir"
-    runuser -u builder -- env PKGDEST="$workdir/packages" \
+    # Serialize updates to this recipe's Git mirrors.
+    exec 8<"$source_dir"
+    flock 8
+    runuser -u builder -- env SRCDEST="$source_dir" PKGDEST="$workdir/packages" \
       makepkg --cleanbuild --syncdeps --noconfirm
   )
 done
@@ -41,9 +58,26 @@ if ((${#packages[@]} == 0)); then
   echo "No package archives were built" >&2
   exit 1
 fi
-runuser -u builder -- repo-add yavaos.db.tar.gz "${packages[@]}"
-
 repo=/repo
+exec 9<"$repo"
+flock 9
+
+# Arch filenames end in -pkgver-pkgrel-arch.pkg.tar.zst.
+# Keep unrelated archives in the index and exclude superseded versions.
+if (( $# == 1 )); then
+  declare -A rebuilt=()
+  for archive in "${packages[@]}"; do
+    rebuilt["${archive%-*-*-*}"]=1
+  done
+  for old_package in "$repo"/*.pkg.tar.zst; do
+    archive=${old_package##*/}
+    if [[ ! ${rebuilt[${archive%-*-*-*}]+yes} ]]; then
+      cp --reflink=auto -- "$old_package" .
+    fi
+  done
+fi
+runuser -u builder -- repo-add yavaos.db.tar.gz *.pkg.tar.zst
+
 repo_uid=$(stat -c '%u' "$repo")
 repo_gid=$(stat -c '%g' "$repo")
 publish_dir=$(mktemp -d "$repo/.build.XXXXXXXX")
@@ -52,12 +86,13 @@ for index in yavaos.db yavaos.files; do
   install -o "$repo_uid" -g "$repo_gid" -m 0644 -- "$index.tar.gz" "$publish_dir/$index"
 done
 
-exec 9<"$repo"
-flock 9
 for artifact in "${packages[@]}" yavaos.files yavaos.db; do
   mv -fT -- "$publish_dir/$artifact" "$repo/$artifact"
 done
 for old_package in "$repo"/*.pkg.tar.*; do
+  if (( $# == 1 )) && [[ $old_package != *.pkg.tar.zst ]]; then
+    continue
+  fi
   if [[ ! -f ${old_package##*/} ]]; then
     rm -f -- "$old_package"
   fi
