@@ -15,6 +15,9 @@ if (( $# == 1 )); then
     exit 2
   fi
   pkgbuilds=("./$1/PKGBUILD")
+  if [[ $1 == openrgb-bin ]]; then
+    pkgbuilds=(./mbedtls2/PKGBUILD "${pkgbuilds[@]}")
+  fi
 fi
 if ((${#pkgbuilds[@]} == 0)); then
   echo "No package recipes found in $PWD" >&2
@@ -36,8 +39,17 @@ chown builder:builder "$workdir" "$workdir/packages"
 
 for pkgbuild in "${pkgbuilds[@]}"; do
   recipe_dir=${pkgbuild%/PKGBUILD}
+  if [[ ${recipe_dir##*/} == openrgb-bin ]]; then
+    pacman -U --needed --noconfirm "$workdir/packages"/mbedtls2-[0-9]*.pkg.tar.zst
+  fi
   package_dir="$workdir/${recipe_dir##*/}"
   cp -R -- "$recipe_dir" "$package_dir"
+  # Submodule Git pointers refer to the host checkout.
+  rm -f -- "$package_dir/.git"
+  patch_file="/pkgbuilds/patches/${recipe_dir##*/}.patch"
+  if [[ -f $patch_file ]]; then
+    patch --batch --forward -d "$package_dir" -p0 < "$patch_file"
+  fi
   chown -R builder:builder "$package_dir"
   source_dir="/var/cache/makepkg/${recipe_dir##*/}"
   install -d -o builder -g builder "$source_dir"
@@ -53,7 +65,10 @@ for pkgbuild in "${pkgbuilds[@]}"; do
 done
 
 cd "$workdir/packages"
-packages=(*.pkg.tar.zst)
+packages=()
+for archive in *.pkg.tar.zst; do
+  [[ ${archive%-*-*-*} == *-debug ]] || packages+=("$archive")
+done
 if ((${#packages[@]} == 0)); then
   echo "No package archives were built" >&2
   exit 1
@@ -64,19 +79,21 @@ flock 9
 
 # Arch filenames end in -pkgver-pkgrel-arch.pkg.tar.zst.
 # Keep unrelated archives in the index and exclude superseded versions.
-if (( $# == 1 )); then
-  declare -A rebuilt=()
-  for archive in "${packages[@]}"; do
-    rebuilt["${archive%-*-*-*}"]=1
-  done
-  for old_package in "$repo"/*.pkg.tar.zst; do
-    archive=${old_package##*/}
-    if [[ ! ${rebuilt[${archive%-*-*-*}]+yes} ]]; then
-      cp --reflink=auto -- "$old_package" .
-    fi
-  done
-fi
-runuser -u builder -- repo-add yavaos.db.tar.gz *.pkg.tar.zst
+declare -A rebuilt=()
+for archive in "${packages[@]}"; do
+  rebuilt["${archive%-*-*-*}"]=1
+done
+index_packages=("${packages[@]}")
+superseded=()
+for old_package in "$repo"/*.pkg.tar.zst; do
+  archive=${old_package##*/}
+  if [[ ! ${rebuilt[${archive%-*-*-*}]+yes} ]]; then
+    index_packages+=("$old_package")
+  elif [[ ! -f $archive ]]; then
+    superseded+=("$old_package")
+  fi
+done
+runuser -u builder -- repo-add yavaos.db.tar.gz "${index_packages[@]}"
 
 repo_uid=$(stat -c '%u' "$repo")
 repo_gid=$(stat -c '%g' "$repo")
@@ -89,11 +106,4 @@ done
 for artifact in "${packages[@]}" yavaos.files yavaos.db; do
   mv -fT -- "$publish_dir/$artifact" "$repo/$artifact"
 done
-for old_package in "$repo"/*.pkg.tar.*; do
-  if (( $# == 1 )) && [[ $old_package != *.pkg.tar.zst ]]; then
-    continue
-  fi
-  if [[ ! -f ${old_package##*/} ]]; then
-    rm -f -- "$old_package"
-  fi
-done
+rm -f -- "${superseded[@]}"

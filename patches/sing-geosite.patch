@@ -1,0 +1,22 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -5 +5 @@
+-pkgver=20260309055128
++pkgver=20270101043415
+@@ -16 +16 @@
+-        "${pkgver}-rule-set.tar.gz::$url/archive/refs/heads/rule-set.tar.gz"
++        "${pkgver}-rule-set.tar.gz::$url/archive/7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9.tar.gz"
+@@ -18,5 +18,5 @@
+-sha256sums=('a2dba8e2d5ab3c8b1e59d5e120b70399bcfffce31bfb5cc7da8c58f3dd9979a3'
+-            '4f6bb82eb8108d95a5b70de72c61780e37f3b067d2e52128cc453cb256d83f3e'
+-            '0636a1a95333fe91489ab5b2f742692c852b241d290fe55538fdd7bf31ca5170'
+-            'e86bd211efda94549859918962925a890aca3f7f4113a621a7da01653653a4ae'
+-            '7afc28cc51ee226873fa78d61017d4bffbc689612a8dc532055574984cca8067'
++sha256sums=('800c531046c5078df836ddac9b6d7d4a972db283bcfc79161af82ed8f90fa54f'
++            'ddb90278c528a5ef014c76b6fc3a50dab21e310f5bbb8e5765d9a5d3bec96ebc'
++            'd508cb6b0a975840ce74d794a8291912dc52c8ceaabcd3b34ba6237178fa082a'
++            'a14149e7c87f6168c23be47061543388c44dd41e487284490f3b426a5e549ddf'
++            'c4cc599b7e6f35065b54b8e061122190a063dc942c4252e1ea3891c1ae410836'
+@@ -48 +48 @@
+-  install -Dm644 $pkgbase-rule-set/*.srs "$pkgdir/usr/share/sing-box/rule-set"
++  install -Dm644 $pkgbase-7eae2783c9cbb5e1e8fbf69e65f13f8935583ec9/*.srs "$pkgdir/usr/share/sing-box/rule-set"

@@ -1,0 +1,9 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -6,0 +7 @@
++options=('!lto')
+@@ -15,0 +17 @@
++  clang
+@@ -35 +37 @@
+-  export CFLAGS+=' -ffat-lto-objects'
++  export CC=clang

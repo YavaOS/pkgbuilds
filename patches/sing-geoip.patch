@@ -1,0 +1,21 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -5 +5 @@
+-pkgver=20260212
++pkgver=20261212
+@@ -16,6 +16,6 @@
+-        "${pkgver}-rule-set.tar.gz::$url/archive/refs/heads/rule-set.tar.gz")
+-sha256sums=('1c558ca40088e34e50067b4684c38165e3005eae4754dc2ac16f7f6255f5a299'
+-            '60d3f2bc817b1c112ca5006a5a74d809e2d888be93f41f5e97b8100dcc051174'
+-            '5a46ae1f58f2f3d1080cb2605bd778b403178ead95f084631f62477c35dc7a7c'
+-            '83ab1b16e3592e8af300319ea47ef66cec8b61881e8ba7f4902118f874296df3'
+-            'e4ca61e7abe5f4acaf5353099a0f793e63dae3c7870b0c11cc0d01c98cab1764')
++        "${pkgver}-rule-set.tar.gz::$url/archive/c948ee42f8a031c96bda72b172dc97a9906083d5.tar.gz")
++sha256sums=('093703c41bc539eefa0d6f70c20219166739608001716cc3ce746396e2ac63ed'
++            'a1358998a0d4007083063af472a8b0bc9e98d6e8e56b0e7a0309ec6796dcf2f7'
++            'e2a2c32858d71a28cbc76f5064d91dac23eeb38545c86f48520ccd52c487286a'
++            '90bc073b10a4857ca150ddf13e6ce5121ee87a50be30a46e0d4b4af85d1c9917'
++            '5ff5fe77b59be8180768230d1d45e420d369dc9df794c2bb0b04ac2e4f325827')
+@@ -43 +43 @@
+-  install -Dm644 ${pkgbase}-rule-set/geoip-*.srs "$pkgdir/usr/share/sing-box/rule-set"
++  install -Dm644 ${pkgbase}-c948ee42f8a031c96bda72b172dc97a9906083d5/geoip-*.srs "$pkgdir/usr/share/sing-box/rule-set"

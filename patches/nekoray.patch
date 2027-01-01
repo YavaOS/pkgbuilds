@@ -1,0 +1,88 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -8,2 +8,2 @@
+-arch=('x86_64' 'aarch64' 'riscv64')
+-url="https://matsuridayo.github.io"
++arch=('x86_64')
++url="https://github.com/MatsuriDayo/nekoray"
+@@ -11,21 +11,7 @@
+-makedepends=('cmake' 'git' 'ninja' 'go')
+-depends=(
+-	'qt6-base' 'qt6-svg' 'qt6-tools'
+-	'protobuf' 'yaml-cpp' 'zxing-cpp'
+-	'abseil-cpp'
+-)
+-
+-optdepends=(
+-	'v2ray-domain-list-community: geosite data for NekoRay'
+-	'v2ray-geoip: geoip data for NekoRay'
+-	# AUR
+-	'sing-geoip: geoip data for NekoBox'
+-	'sing-geosite: geosite data for NekoBox'
+-)
+-
+-source=(
+-	"git+https://github.com/MatsuriDayo/${pkgname}.git#tag=${pkgver}"
+-	"${pkgname}.desktop"
+-)
+-
+-sha512sums=('87ad706771fd886c91be6a8a423eac95ef2b551db9b93f1a184c7cf899d311620d57304e38de0c5839d0ceee7dcb3870ba9d87ca910154d82c9cffff74dc9263'
++depends=('qt5-base' 'qt5-svg' 'qt5-x11extras' 'libx11' 'libxext')
++optdepends=('sing-geoip-db: GeoIP database' 'sing-geosite-db: Geosite database')
++options=('!strip' '!debug')
++# The source build references a deleted sing-box commit. Use the same release.
++source=("$url/releases/download/$pkgver/nekoray-$pkgver-2023-12-09-linux64.zip"
++        'nekoray.desktop')
++sha512sums=('4f5eb9e0068d8cd45beb3d5ccab7e72853b1249690bada6d085495fa3c20abe050cf873e1d3aa9d6597a92ab5f9201967a77f87e7491565523324ac6217f1fcf'
+@@ -34,24 +19,0 @@
+-build() {
+-	cd "${pkgname}/"
+-	git submodule init
+-	git submodule update
+-	bash libs/get_source.sh
+-
+-	mkdir build
+-	cd build
+-	cmake -GNinja -DQT_VERSION_MAJOR=6 -DNKR_PACKAGE=ON ..
+-	ninja
+-
+-	cd ..
+-
+-	export GOARCH
+-
+-	case $CARCH in
+-	x86_64) GOARCH=amd64 ;;
+-	aarch64) GOARCH=arm64 ;;
+-	riscv64) GOARCH=riscv64 ;;
+-	esac
+-
+-	GOOS=linux ./libs/build_go.sh
+-}
+-
+@@ -59,21 +21,5 @@
+-	install -dm755 "${pkgdir}/usr/bin/"
+-
+-	# assets
+-	install -Dm644 "${pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
+-	install -Dm644 ${pkgname}/res/public/{nekoray,nekobox}.png -t "${pkgdir}/usr/share/pixmaps/"
+-
+-	# core
+-	local core_srcdir
+-
+-	case $CARCH in
+-	x86_64) core_srcdir=linux64 ;;
+-	aarch64) core_srcdir=linux-arm64 ;;
+-	riscv64) core_srcdir=linux-riscv64 ;;
+-	esac
+-
+-	install -Dm755 ${pkgname}/deployment/${core_srcdir}/{nekoray,nekobox}_core -t "${pkgdir}/usr/lib/${pkgname}/"
+-
+-	# app
+-	install -Dm755 "${pkgname}/build/${pkgname}" -t "${pkgdir}/usr/lib/${pkgname}/"
+-
+-	ln -s "/usr/lib/${pkgname}/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
++    install -Dm644 nekoray.desktop -t "$pkgdir/usr/share/applications/"
++    install -Dm644 nekoray/{nekoray,nekobox}.png -t "$pkgdir/usr/share/pixmaps/"
++    install -Dm755 nekoray/{nekoray,nekoray_core,nekobox_core} -t "$pkgdir/usr/lib/nekoray/"
++    install -dm755 "$pkgdir/usr/bin"
++    ln -s /usr/lib/nekoray/nekoray "$pkgdir/usr/bin/nekoray"

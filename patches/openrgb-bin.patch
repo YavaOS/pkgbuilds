@@ -1,0 +1,7 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -18,2 +18,2 @@
+-source_i686=("https://openrgb.org/releases/release_0.9/openrgb_0.9_i386_bookworm_b5f46e3.deb")
+-source_x86_64=("https://openrgb.org/releases/release_0.9/openrgb_0.9_amd64_bookworm_b5f46e3.deb")
++source_i686=("https://codeberg.org/OpenRGB/OpenRGB/releases/download/release_0.9/openrgb_0.9_i386_bookworm_b5f46e3.deb")
++source_x86_64=("https://codeberg.org/OpenRGB/OpenRGB/releases/download/release_0.9/openrgb_0.9_amd64_bookworm_b5f46e3.deb")

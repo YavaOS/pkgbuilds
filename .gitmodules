@@ -1,0 +1,51 @@
+[submodule "AUR/nekoray"]
+	path = AUR/nekoray
+	url = https://aur.archlinux.org/nekoray.git
+[submodule "AUR/openrgb-bin"]
+	path = AUR/openrgb-bin
+	url = https://aur.archlinux.org/openrgb-bin.git
+[submodule "AUR/visual-studio-code-bin"]
+	path = AUR/visual-studio-code-bin
+	url = https://aur.archlinux.org/visual-studio-code-bin.git
+[submodule "AUR/google-chrome"]
+	path = AUR/google-chrome
+	url = https://aur.archlinux.org/google-chrome.git
+[submodule "AUR/dbx-bin"]
+	path = AUR/dbx-bin
+	url = https://aur.archlinux.org/dbx-bin.git
+[submodule "AUR/proxy-ns"]
+	path = AUR/proxy-ns
+	url = https://aur.archlinux.org/proxy-ns.git
+[submodule "AUR/hyprland-preview-share-picker-git"]
+	path = AUR/hyprland-preview-share-picker-git
+	url = https://aur.archlinux.org/hyprland-preview-share-picker-git.git
+[submodule "AUR/yay-bin"]
+	path = AUR/yay-bin
+	url = https://aur.archlinux.org/yay-bin.git
+[submodule "AUR/sing-geoip"]
+	path = AUR/sing-geoip
+	url = https://aur.archlinux.org/sing-geoip.git
+[submodule "AUR/sing-geosite"]
+	path = AUR/sing-geosite
+	url = https://aur.archlinux.org/sing-geosite.git
+[submodule "AUR/gridcraft-bin"]
+	path = AUR/gridcraft-bin
+	url = https://aur.archlinux.org/gridcraft-bin.git
+[submodule "AUR/wordcraft-bin"]
+	path = AUR/wordcraft-bin
+	url = https://aur.archlinux.org/wordcraft-bin.git
+[submodule "AUR/pdfcraft-bin"]
+	path = AUR/pdfcraft-bin
+	url = https://aur.archlinux.org/pdfcraft-bin.git
+[submodule "AUR/deckcraft-bin"]
+	path = AUR/deckcraft-bin
+	url = https://aur.archlinux.org/deckcraft-bin.git
+[submodule "AUR/filmcraft-bin"]
+	path = AUR/filmcraft-bin
+	url = https://aur.archlinux.org/filmcraft-bin.git
+[submodule "AUR/effectcraft-bin"]
+	path = AUR/effectcraft-bin
+	url = https://aur.archlinux.org/effectcraft-bin.git
+[submodule "AUR/mbedtls2"]
+	path = AUR/mbedtls2
+	url = https://aur.archlinux.org/mbedtls2.git
